@@ -3,6 +3,7 @@ import { CreateLogUseCase } from '../../../application/usecases/CreateLogUseCase
 import { DeleteLogUseCase } from '../../../application/usecases/DeleteLogUseCase';
 import { GetLogByIdUseCase } from '../../../application/usecases/GetLogByIdUseCase';
 import { SearchLogsUseCase } from '../../../application/usecases/SearchLogsUseCase';
+import { ValidationError } from '../../../domain/errors/ValidationError';
 
 export class LogController {
   constructor(
@@ -18,7 +19,7 @@ export class LogController {
   };
 
   findById = async (req: Request, res: Response): Promise<void> => {
-    const document = await this.getLogByIdUseCase.execute(req.params.id);
+    const document = await this.getLogByIdUseCase.execute(this.getRequiredIdParam(req));
     res.status(200).json(document.toPrimitives());
   };
 
@@ -46,9 +47,21 @@ export class LogController {
   };
 
   delete = async (req: Request, res: Response): Promise<void> => {
-    await this.deleteLogUseCase.execute(req.params.id);
+    await this.deleteLogUseCase.execute(this.getRequiredIdParam(req));
     res.status(204).send();
   };
+
+  private getRequiredIdParam(req: Request): string {
+    const rawId = req.params.id;
+    const normalized = Array.isArray(rawId) ? rawId[0] : rawId;
+    const id = this.toOptionalString(normalized);
+
+    if (!id) {
+      throw new ValidationError('id is required');
+    }
+
+    return id;
+  }
 
   private toOptionalString(value: unknown): string | undefined {
     if (typeof value !== 'string') {

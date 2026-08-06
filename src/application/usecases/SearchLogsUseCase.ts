@@ -1,7 +1,8 @@
-import { SearchLogsDTO } from '../dto/SearchLogsDTO';
-import { AppLogger } from '../services/AppLogger';
+
 import { ValidationError } from '../../domain/errors/ValidationError';
 import { LogRepository, SearchLogResult } from '../../domain/repositories/LogRepository';
+import { SearchLogsDTO } from '../DTO/SearchLogsDTO';
+import { AppLogger } from '../services/AppLogger';
 
 export class SearchLogsUseCase {
   constructor(

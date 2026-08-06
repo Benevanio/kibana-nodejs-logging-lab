@@ -1,9 +1,9 @@
 import { randomUUID } from 'crypto';
-import { CreateLogDTO } from '../dto/CreateLogDTO';
-import { AppLogger } from '../services/AppLogger';
-import { ValidationError } from '../../domain/errors/ValidationError';
 import { LogDocument } from '../../domain/entities/LogDocument';
+import { ValidationError } from '../../domain/errors/ValidationError';
 import { LogRepository } from '../../domain/repositories/LogRepository';
+import { CreateLogDTO } from '../DTO/CreateLogDTO';
+import { AppLogger } from '../services/AppLogger';
 
 export class CreateLogUseCase {
   constructor(
